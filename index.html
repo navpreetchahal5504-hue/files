@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pizza Maker</title>
+
+  <!-- Google Fonts: Fraunces (display) + Work Sans (body/utility) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- defer ensures the DOM is fully parsed before our script runs -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#127829;</span>
+        <div>
+          <h1 class="brand-name">The Pizza Maker</h1>
+          <p class="brand-tag">Build it your way. We'll fire it up.</p>
+        </div>
+      </div>
+      <!-- Student info is inserted here dynamically via JavaScript -->
+      <p id="student-info" class="student-info"></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===================== ORDER FORM ===================== -->
+    <section class="form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Build Your Pizza</h2>
+
+      <form id="pizza-form" novalidate>
+        <!-- Customer details -->
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="field">
+            <label for="customer-name">Name</label>
+            <input type="text" id="customer-name" name="customerName" placeholder="e.g. Alex Rivera" required />
+            <p class="error-msg" id="err-customer-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="customer-phone">Phone number</label>
+            <input type="tel" id="customer-phone" name="customerPhone" placeholder="e.g. 416-555-0199" required />
+            <p class="error-msg" id="err-customer-phone"></p>
+          </div>
+        </fieldset>
+
+        <!-- Core pizza build -->
+        <fieldset>
+          <legend>Choose your base</legend>
+
+          <div class="field">
+            <label for="size">Size</label>
+            <select id="size" name="size" required>
+              <option value="" disabled selected>Select a size&hellip;</option>
+              <option value="Small (10&quot;)">Small (10")</option>
+              <option value="Medium (12&quot;)">Medium (12")</option>
+              <option value="Large (14&quot;)">Large (14")</option>
+              <option value="Extra Large (16&quot;)">Extra Large (16")</option>
+            </select>
+            <p class="error-msg" id="err-size"></p>
+          </div>
+
+          <div class="field">
+            <label for="crust">Crust</label>
+            <select id="crust" name="crust" required>
+              <option value="" disabled selected>Select a crust&hellip;</option>
+              <option value="Thin & Crispy">Thin &amp; Crispy</option>
+              <option value="Classic Hand-Tossed">Classic Hand-Tossed</option>
+              <option value="Deep Dish">Deep Dish</option>
+              <option value="Stuffed Crust">Stuffed Crust</option>
+              <option value="Gluten-Free">Gluten-Free</option>
+            </select>
+            <p class="error-msg" id="err-crust"></p>
+          </div>
+
+          <div class="field">
+            <label for="sauce">Sauce</label>
+            <select id="sauce" name="sauce" required>
+              <option value="" disabled selected>Select a sauce&hellip;</option>
+              <option value="Classic Tomato">Classic Tomato</option>
+              <option value="Garlic White">Garlic White</option>
+              <option value="BBQ">BBQ</option>
+              <option value="Pesto">Pesto</option>
+              <option value="No Sauce">No Sauce</option>
+            </select>
+            <p class="error-msg" id="err-sauce"></p>
+          </div>
+
+          <div class="field">
+            <label for="cheese-amount">Cheese amount</label>
+            <select id="cheese-amount" name="cheeseAmount" required>
+              <option value="" disabled selected>Select an amount&hellip;</option>
+              <option value="Light">Light</option>
+              <option value="Regular">Regular</option>
+              <option value="Extra">Extra</option>
+              <option value="None">None</option>
+            </select>
+            <p class="error-msg" id="err-cheese-amount"></p>
+          </div>
+        </fieldset>
+
+        <!-- Toppings -->
+        <fieldset>
+          <legend>Toppings <span class="legend-hint">(choose up to 5)</span></legend>
+          <div class="checkbox-grid" id="toppings-group">
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Pepperoni" /> Pepperoni</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Mushrooms" /> Mushrooms</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Green Peppers" /> Green Peppers</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Red Onion" /> Red Onion</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Black Olives" /> Black Olives</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Italian Sausage" /> Italian Sausage</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Bacon" /> Bacon</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Pineapple" /> Pineapple</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Fresh Basil" /> Fresh Basil</label>
+            <label class="checkbox-pill"><input type="checkbox" name="toppings" value="Jalapeños" /> Jalape&ntilde;os</label>
+          </div>
+          <p class="error-msg" id="err-toppings"></p>
+        </fieldset>
+
+        <!-- Quantity + fulfillment -->
+        <fieldset>
+          <legend>Order details</legend>
+
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required />
+            <p class="error-msg" id="err-quantity"></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Fulfillment</span>
+            <div class="radio-row">
+              <label><input type="radio" name="fulfillment" value="Pickup" checked /> Pickup</label>
+              <label><input type="radio" name="fulfillment" value="Delivery" /> Delivery</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="instructions">Special instructions</label>
+            <textarea id="instructions" name="instructions" rows="3" maxlength="200" placeholder="Extra crispy, cut into squares, leave at the door..."></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="order-btn">Order Now &rarr;</button>
+      </form>
+    </section>
+
+    <!-- ===================== ORDER RESULT (RECEIPT) ===================== -->
+    <section class="result-panel" aria-live="polite">
+      <div class="receipt" id="receipt">
+        <div class="receipt-empty" id="receipt-empty">
+          <span aria-hidden="true">&#127829;</span>
+          <p>Your order ticket will print here once you submit the form.</p>
+        </div>
+        <div class="receipt-content" id="receipt-content" hidden>
+          <h3>Order Ticket</h3>
+          <pre id="receipt-text"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 The Pizza Maker &mdash; built for a JavaScript class assignment.</p>
+  </footer>
+</body>
+</html>
